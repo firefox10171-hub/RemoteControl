@@ -1,8 +1,17 @@
 using RemoteControl.Signaling.Hubs;
 
-var builder = WebApplication.CreateBuilder(args);
+var options = new WebApplicationOptions
+{
+    Args = args,
+    ContentRootPath = AppContext.BaseDirectory
+};
 
-builder.WebHost.UseUrls("http://0.0.0.0:5000");
+var builder = WebApplication.CreateEmptyBuilder(options);
+
+builder.Configuration.AddEnvironmentVariables();
+
+string port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
+builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
 
 builder.Services.AddControllers();
 builder.Services.AddSignalR();
