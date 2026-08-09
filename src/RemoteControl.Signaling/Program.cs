@@ -1,13 +1,9 @@
 using RemoteControl.Signaling.Hubs;
 
-var options = new WebApplicationOptions
-{
-    Args = args,
-    ContentRootPath = AppContext.BaseDirectory
-};
+var builder = WebApplication.CreateBuilder(args);
 
-var builder = WebApplication.CreateEmptyBuilder(options);
-
+builder.Configuration.Sources.Clear();
+builder.Configuration.AddJsonFile("appsettings.json", optional: true, reloadOnChange: false);
 builder.Configuration.AddEnvironmentVariables();
 
 string port = Environment.GetEnvironmentVariable("PORT") ?? "10000";
